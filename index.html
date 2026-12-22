@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Game &amp; Song Hub</title>
+<style>
+:root{--page:#100d18;--ink:#f4efff;--panel:#1d1728;--line:#40344f;--muted:#c1b4d0;--accent:#caa6ff;--accent-ink:#1a1025;--hero:#251139;--cover-a:#442565;--cover-b:#7044a3;--cover-c:#311d48;--cover-d:#56336c}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1160px;margin:auto;padding:0 34px}.shoutout{text-align:center;padding:11px 16px 10px;background:#1b1424;border-bottom:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.3px}header{border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:800;letter-spacing:-1px}.mark{width:36px;height:36px;background:var(--cover-b);border-radius:11px;display:grid;place-items:center;color:var(--accent)}.nav button{border:1px solid #756188;background:transparent;border-radius:30px;padding:10px 17px;color:var(--ink);font-weight:700}.nav button.active{background:var(--cover-b);color:#fff}.hero{margin-top:28px;background:var(--hero);color:var(--ink);border:1px solid #4c326b;border-radius:25px;min-height:340px;position:relative;overflow:hidden;display:flex;align-items:center}.hero-copy{padding:44px 0 44px 46px;width:58%;position:relative;z-index:1}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(43px,5.5vw,76px);line-height:.98;letter-spacing:-3px;margin:20px 0 15px}.hero p{font-size:16px;line-height:1.55;color:#d9cde8;max-width:410px;margin:0 0 23px}.primary{border:0;border-radius:30px;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:14px 22px;display:inline-flex;gap:12px;align-items:center}.primary:hover{background:#ddc3ff}.art{position:absolute;right:0;top:0;height:100%;width:43%;display:grid;place-items:center}.art svg{width:100%;height:100%;max-height:370px}.section{padding-top:34px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px}.heading h2{font:400 38px/1.1 Georgia,serif;letter-spacing:-1.5px;margin:0}.count{font-size:13px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 21px}.chip{border:1px solid #625270;border-radius:25px;padding:9px 15px;background:transparent;color:var(--ink);font-size:14px;font-weight:600}.chip.selected{background:var(--cover-b);color:#fff;border-color:var(--cover-b)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.cover{height:130px;position:relative;display:grid;place-items:center;overflow:hidden}.cover svg{height:115px;width:160px}.save{position:absolute;right:10px;top:10px;border:1px solid #ffffffaa;background:#241a31;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;color:var(--ink)}.save svg{width:17px;height:17px}.save.saved{background:var(--cover-b);color:#fff}.body{padding:17px 18px 19px;display:flex;flex-direction:column;flex:1}.tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent)}.body h3{font:400 23px/1.15 Georgia,serif;letter-spacing:-.6px;margin:8px 0}.body p{font-size:14px;line-height:1.5;color:#d1c5de;margin:0}.footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0 26px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px}.empty{grid-column:1/-1;padding:35px;border:1px dashed #756188;border-radius:16px;color:var(--muted)}.feature{margin-top:15px;padding:14px 18px;border:1px solid #72528f;background:#241a31;border-radius:14px;display:none;align-items:center;gap:12px}.feature.visible{display:flex}.feature strong{font-family:Georgia,serif;font-size:21px;font-weight:400}.feature span{font-size:14px;line-height:1.4}.close{margin-left:auto;background:transparent;border:0;font-size:22px;color:var(--ink)}
+.watch{padding-top:34px}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:19px}.video-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:17px}.video-frame{aspect-ratio:16/9;background:#0b0910}.video-frame iframe{width:100%;height:100%;border:0}.video-info{padding:14px 17px 17px}.video-info h3{font:400 21px/1.2 Georgia,serif;margin:7px 0 0}.video-info .tag{font-size:10px}.music-note{color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0 0}@media(max-width:900px){.wrap{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{width:62%;padding-left:34px}.art{width:42%}.chip,.nav button,.primary{min-height:44px}.save{width:44px;height:44px;right:12px;top:12px}.save svg{width:20px;height:20px}}@media(max-width:600px){.video-grid{grid-template-columns:1fr}.watch .heading{align-items:start;flex-direction:column}.wrap{padding:0 18px}.nav{height:64px}.brand{font-size:19px}.hero{display:block;min-height:0}.hero-copy{width:100%;padding:26px 22px 12px}.hero h1{letter-spacing:-2px}.hero p{font-size:15px}.art{position:relative;width:100%;height:150px}.art svg{height:160px}.grid{grid-template-columns:1fr}.heading h2{font-size:30px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="shoutout">Made by Roman · SHOUTOUT ELI, he made the first one</div><div class="wrap nav"><div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 14.8 9.2 23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg></span>Game &amp; Song Hub</div><button id="favorites">Saved <span id="num">0</span></button></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="dot"></span>Gaming + music</div><h1>Play loud.<br>Press play.</h1><p>Game trailers, gaming music, and quick ideas for what to play or listen to next.</p><button class="primary" id="random">Surprise me <span aria-hidden="true">↗</span></button></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 390 340" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ab8bce"/></pattern><linearGradient id="orb" x2="1" y2="1"><stop stop-color="#bd93ef"/><stop offset="1" stop-color="#6f43a1"/></linearGradient></defs>
+<circle cx="201" cy="166" r="135" fill="url(#dots)" opacity=".7"/>
+<circle cx="199" cy="167" r="102" fill="url(#orb)"/>
+<g fill="none" stroke="#38234f" opacity=".52" stroke-width="1.4"><ellipse cx="199" cy="167" rx="82" ry="102"/><ellipse cx="199" cy="167" rx="53" ry="102"/><ellipse cx="199" cy="167" rx="23" ry="102"/><path d="M99 144h200M98 167h202M101 190h196M110 117h178M110 217h178"/></g>
+<ellipse cx="199" cy="167" rx="154" ry="43" transform="rotate(-25 199 167)" fill="none" stroke="#caa6ff" stroke-width="12"/>
+<circle cx="70" cy="217" r="9" fill="#d3ea8d"/><path d="m321 47 4 13 13 4-13 4-4 13-4-13-13-4 13-4z" fill="#d3ea8d"/><path d="m55 71 2 8 8 2-8 3-2 8-3-8-8-3 8-2z" fill="#f9c48e"/><circle cx="326" cy="261" r="4" fill="#f9c48e"/>
+</svg></div></section>
+<div class="feature" id="feature" aria-live="polite"><div><strong id="picked"></strong><br><span id="pickedText"></span></div><button class="close" id="close" aria-label="Close selected prompt">×</button></div>
+<section class="watch section"><div class="heading"><h2>Game videos</h2><span class="count">Watch on the page</span></div><div class="video-grid"><article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/MmB9b5njVbA" title="Official Minecraft trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><span class="tag">Gaming</span><h3>Minecraft — Official Trailer</h3></div></article><article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ljx3QQ4uApg" title="Super Mario Bros. Wonder overview trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><span class="tag">Gaming</span><h3>Super Mario Bros. Wonder — Overview</h3></div></article></div></section><section class="section"><div class="heading"><h2>Rap &amp; melodic hip-hop</h2><span class="count">YouTube videos play here</span></div><p class="music-note">Songs from the artists you named, plus a similar melodic rap pick. YouTube may apply its own age settings or ads.</p><div class="video-grid" id="songGrid"></div></section>
+<section class="section"><div class="heading"><h2 id="sectionTitle">Explore prompts</h2><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+<footer class="footer"><span>Game &amp; Song Hub · Free fan page</span><span>Saved on this device</span></footer>
+</main>
+<script>
+const prompts=[
+['Gaming','Build a new world','Invent a game level with one strange rule and a hidden reward.',0],
+['Songs','Make a game soundtrack','Pick three moods for a game and imagine a song for each one.',1],
+['Gaming','Boss battle idea','Design a silly boss and a clever way to beat it.',2],
+['Songs','Playlist quest','Make a five-song playlist for a trip through a fantasy world.',3],
+['Gaming','Choose your loadout','Pick three items for a game adventure and explain your choices.',2],
+['Songs','Gaming anthem','Find a song that would fit a final level or victory screen.',1],
+['Gaming','Co-op challenge','Create a friendly two-player challenge using a game you like.',0],
+['Songs','Soundtrack swap','Choose a favorite game scene and imagine a different song for it.',3],
+['Gaming','Tiny game review','Describe a game you enjoy in three clues without naming it.',2]
+];
+const songVideos=[
+['Lil Peep','Save That Shit','WvV5TbJc9tQ','Melodic / emo rap'],
+['King Von','Crazy Story','g0v7Ow6Epog','Chicago drill'],
+['Chief Keef','Love Sosa','YWyHZNBz6FE','Chicago drill'],
+['Juice WRLD','Lucid Dreams','mzB1VGEGcSU','Melodic / emo rap'],
+['XXXTENTACION','SAD!','iAeYPfrXwk4','Melodic rap'],
+['Drake',"God's Plan",'xpVfcZ0ZcFM','Hip-hop'],
+['Kendrick Lamar','HUMBLE.','tvTRZJ-4EyI','Hip-hop'],
+['Logic','Overnight','SFKPktgfQdI','Hip-hop'],
+['AZIEDOESNTEXIST','Everglades','3_T9b3HWG7w','Melodic rap'],
+['Trippie Redd','Love Scars','NUNYcwDkBPc','Similar melodic rap']
+];
+function renderSongs(){const target=document.getElementById('songGrid');target.innerHTML='';songVideos.forEach(v=>{const card=document.createElement('article');card.className='video-card';card.innerHTML='<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+v[2]+'" title="'+v[0]+' — '+v[1]+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><span class="tag">'+v[0]+' · '+v[3]+'</span><h3>'+v[1]+'</h3></div>';target.append(card)})}
+const palette=[['#56336c','#caa6ff','#9270b2'],['#442565','#e0c9ff','#754ba0'],['#311d48','#b88aeb','#644082'],['#7044a3','#ebd6ff','#9e7ac7']];
+function illustration(i){let [bg,ink,light]=palette[i];let shapes=[
+'<path d="M31 37 80 19 129 37v52L80 107 31 89z" fill="'+light+'" stroke="'+ink+'" stroke-width="3"/><path d="m32 38 48 35 48-35M32 89l34-29m62 29L94 60" fill="none" stroke="'+ink+'" stroke-width="3"/><circle cx="80" cy="72" r="10" fill="'+ink+'"/>',
+'<circle cx="69" cy="60" r="37" fill="'+light+'" stroke="'+ink+'" stroke-width="3"/><path d="M69 23v74M32 60h74M43 34l52 52M43 86l52-52" stroke="'+ink+'" stroke-width="3"/><circle cx="111" cy="77" r="20" fill="'+ink+'"/>',
+'<path d="M28 91h104M39 88V45l40-22 40 22v43z" fill="'+light+'" stroke="'+ink+'" stroke-width="3"/><path d="M53 49v38m18-47v47m18-47v47m18-38v38" stroke="'+ink+'" stroke-width="5"/><path d="M32 98h97" stroke="'+ink+'" stroke-width="3"/>',
+'<g fill="'+light+'" stroke="'+ink+'" stroke-width="3"><rect x="31" y="27" width="48" height="48" rx="8"/><rect x="79" y="27" width="48" height="48" rx="8"/><rect x="31" y="75" width="48" height="30" rx="8"/><rect x="79" y="75" width="48" height="30" rx="8"/></g><path d="m40 65 31-30m15 1 32 30m-77 26 28 0m18 0 30 0" stroke="'+ink+'" stroke-width="3"/>'][i];return '<svg viewBox="0 0 160 120" aria-hidden="true">'+shapes+'</svg>'}
+let saved=[];try{saved=JSON.parse(localStorage.getItem('idea-studio-saved')||'[]');if(!Array.isArray(saved))saved=[]}catch(e){}
+let category='All',savedOnly=false;
+const filters=document.getElementById('filters'),grid=document.getElementById('grid');
+function persist(){try{localStorage.setItem('idea-studio-saved',JSON.stringify(saved))}catch(e){}}
+function render(){
+document.getElementById('num').textContent=saved.length;
+document.getElementById('favorites').classList.toggle('active',savedOnly);
+document.getElementById('sectionTitle').textContent=savedOnly?'Saved prompts':'Explore prompts';
+filters.innerHTML='';['All','Gaming','Songs'].forEach(c=>{let b=document.createElement('button');b.className='chip'+(category===c?' selected':'');b.textContent=c;b.setAttribute('aria-pressed',category===c);b.onclick=()=>{category=c;render()};filters.append(b)});
+let list=prompts.map((p,i)=>({p,i})).filter(({p,i})=>(category==='All'||p[0]===category)&&(!savedOnly||saved.includes(i)));
+document.getElementById('count').textContent=list.length+' prompts';
+grid.innerHTML='';if(!list.length){grid.innerHTML='<div class="empty">No prompts here yet. Explore the library and save a prompt using its bookmark.</div>';return}
+list.forEach(({p,i})=>{let card=document.createElement('article');card.className='card';let is=saved.includes(i);card.innerHTML='<div class="cover" style="background:'+palette[p[3]][0]+'">'+illustration(p[3])+'<button class="save '+(is?'saved':'')+'" aria-label="'+(is?'Remove saved prompt':'Save prompt')+'" aria-pressed="'+is+'"><svg viewBox="0 0 24 24" fill="'+(is?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div><div class="body"><span class="tag">'+p[0]+'</span><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div>';card.querySelector('button').onclick=()=>{saved=is?saved.filter(n=>n!==i):[...saved,i];persist();render()};grid.append(card)})
+}
+document.getElementById('favorites').onclick=()=>{savedOnly=!savedOnly;category='All';render();document.getElementById('sectionTitle').scrollIntoView({behavior:'smooth',block:'start'})};
+let last=-1;document.getElementById('random').onclick=()=>{let pool=prompts.map((p,i)=>i).filter(i=>i!==last);let i=pool[Math.floor(Math.random()*pool.length)];last=i;document.getElementById('picked').textContent=prompts[i][1];document.getElementById('pickedText').textContent=prompts[i][2];document.getElementById('feature').classList.add('visible')};
+document.getElementById('close').onclick=()=>document.getElementById('feature').classList.remove('visible');render();renderSongs();
+</script>
+</body>
+</html>
+
